@@ -1,0 +1,16 @@
+/* App.css - Clean styles without Tailwind dependencies */
+.app {
+  text-align: center;
+}
+
+.app-header {
+  background-color: #282c34;
+  padding: 20px;
+  color: white;
+}
+
+.app-link {
+  color: #61dafb;
+}
+
+/* Additional custom styles can be added here */

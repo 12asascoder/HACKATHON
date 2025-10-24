@@ -1,0 +1,44 @@
+{
+  "name": "health-monitor-platform",
+  "version": "1.0.0",
+  "description": "Low-bandwidth remote health monitoring platform with wearable simulator and real-time dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "simulator": "node simulator/wearable-sim.js",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd client && npm install",
+    "db:setup": "psql -d health_monitor -f database/schema.sql",
+    "demo": "concurrently \"npm run dev\" \"npm run client\" \"npm run simulator\"",
+    "build:prod": "cd client && npm run build && cd .. && npm start"
+  },
+  "dependencies": {
+    "axios": "^1.5.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.3",
+    "socket.io": "^4.7.2",
+    "uuid": "^9.0.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "health",
+    "monitoring",
+    "wearable",
+    "dashboard",
+    "chatbot",
+    "rural-health"
+  ],
+  "author": "Health Monitor Team",
+  "license": "MIT"
+}
